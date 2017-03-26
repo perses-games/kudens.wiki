@@ -1,7 +1,7 @@
 Welcome to the kudens wiki!
 
-[Getting started]
-[Screen sizes]
-[Images]
-[Sound]
-[Input]
+* [Getting started]
+* [Screen sizes]
+* [Images]
+* [Sound]
+* [Input]

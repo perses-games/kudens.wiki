@@ -6,7 +6,9 @@ All sprites/images are based on textures. We can load a texture like this:
   Textures.load("PLAYER", "img/PNG/playerShip2_red.png")
 ```
 
-After the texture is loaded (check with Textures.ready()) you can use it like this:
+A screen will not render while there are textures loading, so you don't have to check if textures are loaded. But you can check this with Textures.ready().
+
+You can use the texture like this:
 
 ```kotlin
   Textures["PLAYER"].queueDraw(x, y, scale, rotation)
@@ -21,6 +23,37 @@ This will only queue the texture in the draw buffer. To actually draw the textur
 The buffer will be rendered once it is full. Every texture/image has it's own buffer, this reduces draw call to the video card and increases performance dramatically.
 
 So if you are drawing a background make sure you call the render method before drawing the other sprites.
+
+## Usage example
+
+Here is an example of how to use it in a Screen, please note:
+
+* Texture has a render method as well (no need to draw all the Textures)
+* We dispose the textures once we are done with them (to unload them from video memory)
+
+```kotlin
+class ExampleScreen: Screen() {
+    val player: Texture by lazy { Textures["PLAYER"] }
+
+    override fun loadResources() {
+        Textures.load("PLAYER", "img/player.png")
+    }
+
+    override fun unloadResources() {
+        Textures.dispose()
+    }
+
+    override fun update(time: Float, delta: Float) {
+        // check inputs etc.
+    }
+
+    override fun render() {
+        player.queueDraw(100f, 100f)
+
+        player.render()
+    }
+}
+```
 
 ## Simple spritesheet
 

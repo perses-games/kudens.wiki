@@ -6,7 +6,7 @@ You start a game with:
     Game.start(<Screen>)
 ```
 
-Implement the screen class and of you go, screen class:
+Implement the screen class and off you go, screen class:
 
 ```kotlin
 abstract class Screen {
@@ -22,7 +22,7 @@ abstract class Screen {
 }
 ```
 
-See the [starter project] for an example implementation.
+See the [starter project](https://github.com/perses-games/empty-kudens) for an example implementation.
 
 When you want to switch to another screen (from menu to game for example), just call:
 

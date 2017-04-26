@@ -8,4 +8,4 @@ To check whether a key is down use the Input class:
   }
 ```
 
-Not all keycodes may be defined, but the are the javascript KeyboardEvent.keyCode ones.
+Not all keycodes may be defined, but they are the javascript KeyboardEvent.keyCode ones.
